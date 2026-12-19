@@ -14,31 +14,34 @@
 LangString ApkStartCreateShortcuts 2052 "正在创建桌面快捷方式…"
 LangString ApkStartCreateShortcuts 1033 "Creating desktop shortcuts…"
 LangString ApkStartCreateShortcuts 1046 "Criando atalhos na área de trabalho…"
-LangString ApkStartShortcutDescription 2052 "ApkStart — 在电脑上直接运行安卓应用"
-LangString ApkStartShortcutDescription 1033 "ApkStart — Run Android apps on your PC"
-LangString ApkStartShortcutDescription 1046 "ApkStart — Execute apps Android no seu computador"
-LangString un.ApkStartStopProcesses 2052 "正在结束 ApkStart 残留进程…"
-LangString un.ApkStartStopProcesses 1033 "Stopping remaining ApkStart processes…"
-LangString un.ApkStartStopProcesses 1046 "Encerrando os processos restantes do ApkStart…"
+LangString ApkStartCreateShortcuts 1036 "Création des raccourcis sur le bureau…"
+LangString ApkStartShortcutDescription 2052 "YallahApps — 在电脑上直接运行安卓应用"
+LangString ApkStartShortcutDescription 1033 "YallahApps — Run Android apps on your PC"
+LangString ApkStartShortcutDescription 1046 "YallahApps — Execute apps Android no seu computador"
+LangString ApkStartShortcutDescription 1036 "YallahApps — Tes apps mobiles sur ton PC, gratuitement"
+LangString un.ApkStartStopProcesses 2052 "正在结束 YallahApps 残留进程…"
+LangString un.ApkStartStopProcesses 1033 "Stopping remaining YallahApps processes…"
+LangString un.ApkStartStopProcesses 1046 "Encerrando os processos restantes do YallahApps…"
+LangString un.ApkStartStopProcesses 1036 "Arrêt des processus YallahApps restants…"
 
 !macro customInstall
   DetailPrint "$(ApkStartCreateShortcuts)"
-  CreateShortcut "$DESKTOP\ApkStart.lnk" "$INSTDIR\ApkStart.exe" "" "$INSTDIR\ApkStart.exe" 0 \
+  CreateShortcut "$DESKTOP\YallahApps.lnk" "$INSTDIR\YallahApps.exe" "" "$INSTDIR\YallahApps.exe" 0 \
     SW_SHOWNORMAL "" "$(ApkStartShortcutDescription)"
-  CreateDirectory "$SMPROGRAMS\ApkStart"
-  CreateShortcut "$SMPROGRAMS\ApkStart\ApkStart.lnk" "$INSTDIR\ApkStart.exe" "" "$INSTDIR\ApkStart.exe" 0 \
+  CreateDirectory "$SMPROGRAMS\YallahApps"
+  CreateShortcut "$SMPROGRAMS\YallahApps\YallahApps.lnk" "$INSTDIR\YallahApps.exe" "" "$INSTDIR\YallahApps.exe" 0 \
     SW_SHOWNORMAL "" "$(ApkStartShortcutDescription)"
 !macroend
 
 !macro customUnInstall
   ; 先删自己写的快捷方式入口（未安装 ApkStart 时也应无残留）
-  Delete "$DESKTOP\ApkStart.lnk"
-  Delete "$SMPROGRAMS\ApkStart\ApkStart.lnk"
-  RMDir "$SMPROGRAMS\ApkStart"
+  Delete "$DESKTOP\YallahApps.lnk"
+  Delete "$SMPROGRAMS\YallahApps\YallahApps.lnk"
+  RMDir "$SMPROGRAMS\YallahApps"
 
   DetailPrint "$(un.ApkStartStopProcesses)"
   ; /F 强杀 /T 连带子进程。进程不存在时 taskkill 返回 128，忽略即可。
-  nsExec::Exec 'taskkill.exe /F /T /IM ApkStart.exe'
+  nsExec::Exec 'taskkill.exe /F /T /IM YallahApps.exe'
   nsExec::Exec 'taskkill.exe /F /T /IM qemu-system-x86_64.exe'
   nsExec::Exec 'taskkill.exe /F /T /IM qemu-system-i386.exe'
   nsExec::Exec 'taskkill.exe /F /T /IM emulator.exe'
