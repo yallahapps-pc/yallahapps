@@ -2804,7 +2804,7 @@ async function maybeShowWelcome() {
   $('welcomeHi').textContent = tr('m0332', [greetingOf(h)]);
   const ver = (startupInfo && startupInfo.version) || (state.status && state.status.version) || '';
   const ready = state.status && state.status.ready;
-  $('welcomeSub').textContent = `ApkStart${ver ? ` v${ver}` : ''} · ${ready ? tr('m0333') : tr('m0334')}`;
+  $('welcomeSub').textContent = `YallahApps${ver ? ` v${ver}` : ''} · ${ready ? tr('m0333') : tr('m0334')}`;
 
   const apps = (state.apps || []).length;
   const dev = $('statusDevice') ? $('statusDevice').textContent.trim() : '';

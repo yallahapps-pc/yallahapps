@@ -1008,5 +1008,11 @@
   "Windows 原生多窗口 · 多开（实验性）": "Multi-fenêtre Windows natif · plusieurs applications (expérimental)",
   "当前镜像不支持自动切换系统语言，请在安卓设置 → 系统 → 语言里把「简体中文」拖到第一位。": "Cette image ne peut pas changer la langue du système automatiquement. Dans Paramètres Android > Système > Langues, fais glisser « Chinois (simplifié) » en haut.",
   "自动切换未生效，已安排冷启动重试；若界面仍是英文，请在安卓语言设置里手动调整。": "Le changement automatique n'a pas pris effet ; une nouvelle tentative au démarrage à froid a été programmée. Si l'interface est toujours en anglais, change la langue du système Android manuellement.",
-  "打开安卓语言设置": "Ouvrir les paramètres de langue Android"
+  "打开安卓语言设置": "Ouvrir les paramètres de langue Android",
+  "下载运行时引擎": "Téléchargement du moteur Android",
+  "解压运行时引擎…": "Décompression du moteur Android…",
+  "下载运行时（约 1.5 GB，只需一次）…": "Téléchargement de l’environnement Android (environ 1,5 Go, une seule fois)…",
+  "下载运行时": "Téléchargement de l’environnement Android",
+  "解压运行时（约 1 分钟）…": "Décompression de l’environnement Android (environ 1 minute)…",
+  "下载运行时引擎（约 440MB，走 Google 官方源）…": "Téléchargement du moteur Android (environ 440 Mo, depuis Google)…"
 }
