@@ -658,7 +658,7 @@ class Runtime {
     if (!this._freeformReady) {
       try { this._freeformReady = await client.ensureFreeform(); } catch (_) { /* ignore */ }
     }
-    const locale = this.settings.engine.locale || 'zh-CN';
+    const locale = this.settings.engine.locale || 'fr-FR'; // YallahApps : français par défaut
     // 与时区/时间格式有关的设置每次开机都补一次；**不再写 system_locales**，
     // 那只是首选语言列表，写进去会让后面的生效判断假阳性（issue #162）。
     try { await client.ensureLocaleExtras(locale); } catch (e) { this.log(`区域设置跳过：${e.message}`); }
@@ -701,7 +701,7 @@ class Runtime {
   async _ensureSystemLocale(client, locale) {
     const fs = require('fs');
     const path = require('path');
-    const want = String(locale || 'zh-CN').trim();
+    const want = String(locale || 'fr-FR').trim();
     if (!want || want === 'off' || want === 'en-US') {
       this._localeState = { want, effective: '', ok: null };
       this._localeNoticeKey = '';
@@ -771,9 +771,10 @@ class Runtime {
     } catch (e) {
       this.log(`系统语言重试记录写入失败：${e.message}`);
     }
-    this.log(`作废旧快照，下次开机冷启动重试切到 ${want}（第 ${nextAttempts}/${maxAttempts} 次）`);
-    this.emulator.invalidateSnapshot();
-    this.emulator.forceColdBootOnNextStart();
+    // YallahApps : ne jamais invalider l'instantané Quick Boot pour la langue.
+    // Sur l'image Play Store, le basculement auto échoue (pas de su) et
+    // invalider le snapshot condamnait chaque démarrage à un cold boot lent.
+    this.log(`Langue ${want} non appliquée automatiquement ; instantané conservé, bascule manuelle conseillée`);
   }
 
   /** 优雅停止：emulator 走控制台关机，QEMU 走 monitor */

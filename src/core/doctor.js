@@ -201,7 +201,11 @@ function chooseProfile({
 } = {}) {
   const accelOk = !!(accel && accel.ok);
   // 3GB 足够 Android 14 与主流应用；再高只会放大内存占用和 quickboot 快照体积
-  let memoryMB = clamp(Math.floor((host.totalMB * 0.22) / 256) * 256, 2048, 3072);
+  const fluide = settings && settings.engine && settings.engine.resourceMode === 'smooth';
+  // YallahApps : sur les gros PC en mode Fluide, donner vraiment de la marge
+  // (32 Go -> 6 Go pour Android) au lieu du plafond prudent de 3 Go.
+  const memCap = fluide && host.totalMB >= 16384 ? 6144 : 3072;
+  let memoryMB = clamp(Math.floor((host.totalMB * 0.22) / 256) * 256, 2048, memCap);
   // 「省资源」模式：刷视频/看小说这类轻负载用不到 3G，把上限压到 2G。
   // 直接效果是 qemu 常驻内存少约 1GB、quickboot 快照也小 1GB（磁盘同步受益）。
   // 只有用户没手动指定内存时才收敛，手动值永远优先。
@@ -220,7 +224,7 @@ function chooseProfile({
     memoryMB = clamp(Number(overrides.memoryMB) || memoryMB, 1536, lim.maxMB);
   }
 
-  let cores = clamp(Math.floor(host.cores / 2), 2, 4);
+  let cores = clamp(Math.floor(host.cores / 2), 2, fluide ? 8 : 4);
   if (overrides.cores) {
     // 同样跟着宿主：至少留 1 核给 Windows，单核机器仍然给 1 核
     const maxCores = Math.max(1, (host.cores || 1) - 1);

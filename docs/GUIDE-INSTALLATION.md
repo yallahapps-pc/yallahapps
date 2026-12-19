@@ -7,7 +7,7 @@
 - **Windows 10 ou 11, 64 bits**
 - **8 Go de RAM** conseillés (4 Go minimum, ce sera lent)
 - **4 Go de disque libre** minimum
-- **Virtualisation activée** : c'est un réglage du BIOS/UEFI de ton PC. YallahApps te dira au premier lancement si elle est désactivée, et comment l'activer.
+- **Virtualisation activée** : c'est un réglage du BIOS/UEFI de ton PC. YallahApps te dira au premier lancement si elle est désactivée. Si les fenêtres s'ouvrent et se referment en boucle au lancement d'une app, c'est presque toujours ça : redémarre, entre dans le BIOS (touche Suppr ou F2 au démarrage), mets **SVM Mode** (AMD) ou **Intel VT-x** (Intel) sur **Enabled**, enregistre et redémarre. Active aussi « Plateforme de l'hyperviseur Windows » dans les fonctionnalités Windows, puis redémarre encore une fois.
 - Une connexion internet pour le premier lancement (téléchargement du moteur Android depuis Google, environ 1 à 1,5 Go).
 
 ## Étape 1 — Télécharger
@@ -45,6 +45,10 @@ Deux façons :
 - **Un fichier APK** : double-clique un fichier `.apk` ou glisse-le dans YallahApps. Un avertissement s'affichera : n'installe que des APK de sources de confiance.
 
 Chaque application aura son icône sur le bureau et sa propre fenêtre, comme un programme Windows normal.
+
+**Mettre Android en français (une seule fois)** : l'interface de YallahApps est en français, mais Android peut démarrer en anglais. Ouvre les réglages Android > **System > Languages > Add a language**, choisis **Français (France)** et mets-le en première position. Tout Android et le Play Store passeront en français, et ça reste enregistré.
+
+**C'est quoi `qemu-system-x86_64` dans le Gestionnaire des tâches ?** C'est le moteur Android caché de YallahApps, ton « téléphone invisible ». Pendant un flux vidéo, il peut prendre environ 3 à 4 Go de RAM : c'est normal. Il reste en arrière-plan après la fermeture des apps pour redémarrer vite, en consommant beaucoup moins.
 
 ## Sécurité et vie privée
 

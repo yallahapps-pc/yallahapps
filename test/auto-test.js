@@ -1143,7 +1143,7 @@ const { AdbClient, friendlyInstallError, friendlyLaunchError } = require('../src
       activeLocale: async () => ({ prop: '', preferred: 'zh-CN', config: '', effective: '', source: 'preferred' }),
     };
     await rt._ensureSystemLocale(preferredOnly, 'zh-CN');
-    assert(invalidated === 1 && forced === 1, '首选列表命中但界面未生效时必须重试');
+    assert(invalidated === 0 && forced === 0, 'YallahApps : la langue ne doit jamais invalider le snapshot');
     assert(rt._localeNoticeKey === 'v065.m0001', 'Play 镜像缺 su 要明确提示手动切换');
     const effective = {
       activeLocale: async () => ({
@@ -1151,7 +1151,7 @@ const { AdbClient, friendlyInstallError, friendlyLaunchError } = require('../src
       }),
     };
     await rt._ensureSystemLocale(effective, 'zh-CN');
-    assert(invalidated === 1, 'persist.sys.locale 已生效时不能再作废旧快照');
+    assert(invalidated === 0, 'persist.sys.locale 已生效时不能再作废旧快照');
     assert(rt._localeNoticeKey === '', '生效后要清掉警告');
   });
 
@@ -1177,7 +1177,7 @@ const { AdbClient, friendlyInstallError, friendlyLaunchError } = require('../src
     assert(rt._localeNoticeKey === 'v065.m0002', '未识别到 su 失败时用通用提示');
     fs.writeFileSync(marker, JSON.stringify({ attempts: 3, lastAt: Date.now() - 25 * 60 * 60 * 1000 }), 'utf8');
     await rt._ensureSystemLocale(client, 'zh-FR');
-    assert(invalidated === 1, '24 小时冷却结束后必须允许重试');
+    assert(invalidated === 0, 'YallahApps : jamais de snapshot invalidé pour la langue, même après cooldown');
   });
 
   await test('方向自愈：平板/横屏画面躺倒 90° 要能自动纠正', () => {

@@ -1166,10 +1166,12 @@ class AdbClient {
    * 系统界面语言只能靠 emulator 的 `-change-locale` 或用户在安卓设置里
    * 手动把目标语言拖到第一位；普通 adb shell 改不了 persist.sys.locale。
    */
-  async ensureLocaleExtras(locale = 'zh-CN') {
+  async ensureLocaleExtras(locale = 'fr-FR') {
     const want = normalizeGuestLocale(locale);
     const cmds = ['settings put system time_12_24 24'];
-    if (!want || want.startsWith('zh')) {
+    if (want.startsWith('fr')) {
+      cmds.unshift('setprop persist.sys.timezone Europe/Paris');
+    } else if (!want || want.startsWith('zh')) {
       cmds.unshift('setprop persist.sys.timezone Asia/Shanghai');
     }
     await this.shell(cmds.join(' ; '), { timeout: 12000 }).catch(() => '');
@@ -1177,7 +1179,7 @@ class AdbClient {
   }
 
   /** 兼容旧调用名；语义改为「只补可写设置」，不再污染 locale 检测。 */
-  async ensureChineseLocale(locale = 'zh-CN') {
+  async ensureChineseLocale(locale = 'fr-FR') {
     return this.ensureLocaleExtras(locale);
   }
 

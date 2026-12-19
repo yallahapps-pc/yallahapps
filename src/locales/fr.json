@@ -1414,7 +1414,7 @@
   "dataDir.restart": "Redémarre complètement YallahApps pour appliquer. L’ancien dossier est conservé comme sauvegarde.",
   "dataDir.custom": "Données actuellement déplacées vers {0} ; s’appliquera après redémarrage. Utilise Parcourir pour choisir un autre dossier.",
   "v065.data1tb": "1024 Go (1 To max)",
-  "v065.m0001": "Cette image ne peut pas changer automatiquement la langue du système. Dans Réglages Android > Système > Langues, fais glisser « Chinois (simplifié) » en haut.",
+  "v065.m0001": "Android ne peut pas passer en français automatiquement sur cette image. Une seule fois, dans les réglages Android > System > Languages > Add a language, choisis « Français (France) » et mets-le en première position : tout Android et le Play Store passeront en français.",
   "v065.m0002": "La bascule automatique n’a pas pris effet ; un nouvel essai en démarrage à froid a été programmé. Si l’interface est toujours en anglais, change manuellement la langue du système Android.",
   "v065.m0003": "Ouvrir les réglages de langue Android",
   "store.dataDir.driveGone.title": "Le disque qui contient ton dossier de données n’est pas connecté",

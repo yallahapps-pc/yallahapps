@@ -7,6 +7,7 @@ Légende : ✅ marche · ⚠️ marche partiellement · ❌ ne marche pas · ❓
 
 | Application | État | Remarques | Testé sur |
 | --- | --- | --- | --- |
+| Neo 4K+ | ✅ | Installée et lancée, mode paysage et flux vidéo OK (test du 19/12/2026) | PC AMD, 32 Go RAM, RTX 3060 Ti, YallahApps 0.1.0 |
 | WhatsApp | ❓ | À tester (micro coupé par défaut : activer pour les vocaux/appels) | — |
 | Telegram | ❓ | À tester | — |
 | YouTube | ❓ | À tester | — |
