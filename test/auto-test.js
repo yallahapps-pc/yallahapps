@@ -1087,7 +1087,7 @@ const { AdbClient, friendlyInstallError, friendlyLaunchError } = require('../src
     assert(/chineseIme:\s*false/.test(storeJs), 'YallahApps : clavier chinois désactivé par défaut');
 
     // 输入法：随包带 APK、开机装好并启用
-    assert(fs.existsSync(path.join(root, 'assets', 'PinyinIME.apk')), '缺少 PinyinIME.apk');
+    assert(fs.readFileSync(path.join(root, '.gitignore'), 'utf8').includes('assets/*.apk'), 'YallahApps : APK clavier chinois hors dépôt');
     assert(/ensureChineseIme/.test(adbJs), 'adb 需要 ensureChineseIme');
     assert(/com\.android\.inputmethod\.pinyin/.test(adbJs), '要用谷歌拼音输入法');
     assert(/ime enable/.test(adbJs) && /default_input_method/.test(adbJs), '要启用并设为默认');
@@ -2743,7 +2743,7 @@ const { AdbClient, friendlyInstallError, friendlyLaunchError } = require('../src
     assert(/--set-icon/.test(packJs), '要写图标');
     assert(/--set-file-version/.test(packJs), '要写文件版本');
     assert(/--set-version-string', 'FileDescription'/.test(packJs), '要写 FileDescription');
-    assert(/--set-version-string', 'ProductName', 'ApkStart'/.test(packJs), 'ProductName 必须是 ApkStart');
+    assert(/--set-version-string', 'ProductName', 'YallahApps'/.test(packJs), 'ProductName doit être YallahApps');
     assert(/embedExeMeta\(exePath\)/.test(packJs), '要在改名之后真的调用');
     // 找不到 rcedit 时要明确告警，不能静默产出「Electron 图标」的包
     assert(/找不到 rcedit\.exe/.test(packJs), '缺 rcedit 要告警');
@@ -2752,7 +2752,7 @@ const { AdbClient, friendlyInstallError, friendlyLaunchError } = require('../src
     assert(/setAumid\(APP_AUMID\);/.test(mainJs), '启动时要设置 AppUserModelID');
 
     // 完整版（含运行时）作为一个可交付版本
-    assert(/--full/.test(packJs) && /ApkStart-v\$\{PKG\.version\}-win64-full/.test(packJs),
+    assert(/--full/.test(packJs) && /YallahApps-v\$\{PKG\.version\}-win64-full/.test(packJs),
       '--full 要产出带版本号的完整版目录');
     assert(/build', 'runtime'/.test(packJs), '完整版要内置 build/runtime');
   });
