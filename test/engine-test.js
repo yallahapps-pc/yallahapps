@@ -12,7 +12,7 @@ const net = require('net');
 // 隔离测试数据目录，避免污染真实用户配置
 const TMP = path.join(os.tmpdir(), `apkstart-test-${Date.now()}`);
 process.env.APPDATA = TMP;
-fs.mkdirSync(path.join(TMP, 'apkstart'), { recursive: true });
+fs.mkdirSync(path.join(TMP, 'yallahapps'), { recursive: true });
 
 let passed = 0;
 let failed = 0;
@@ -407,7 +407,7 @@ function assert(cond, msg) { if (!cond) throw new Error(msg || '断言失败'); 
   console.log('\n[provision.js 兼容镜像 / 完整版]');
 
   await test('playImageInfo 校验 API 34 兼容镜像完整性', async () => {
-    const dir = path.join(TMP, 'apkstart', 'runtime', 'system-images', 'android-34', 'google_apis_playstore', 'x86_64');
+    const dir = path.join(TMP, 'yallahapps', 'runtime', 'system-images', 'android-34', 'google_apis_playstore', 'x86_64');
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, 'kernel-ranchu'), 'k');
     const prov = new Provisioner(path.join(__dirname, '..'));
@@ -418,13 +418,13 @@ function assert(cond, msg) { if (!cond) throw new Error(msg || '断言失败'); 
     assert(info.ok && info.api === '34' && info.tag === 'google_apis_playstore', `应判定 API 34 兼容镜像就绪：${JSON.stringify(info)}`);
   });
 
-  await test('完整版品牌资产与抖音联系入口就位', async () => {
+  await test('YallahApps : identité et liens communautaires', async () => {
     const root = path.join(__dirname, '..');
-    assert(fs.existsSync(path.join(root, 'src', 'ui', 'assets', 'douyin-qr.jpg')), '缺少抖音二维码图片');
+    assert(fs.existsSync(path.join(root, 'build', 'assets.b64.json')), 'icônes encodées manquantes');
     assert(fs.existsSync(path.join(root, 'build', 'fetch-runtime.js')), '缺少完整版运行时组装脚本');
     const html = fs.readFileSync(path.join(root, 'src', 'ui', 'index.html'), 'utf8');
-    assert(html.includes('douyin-qr.jpg'), '关于区未引用抖音二维码');
-    assert(html.includes('https://v.douyin.com/9TIIxVCANig/'), '缺少抖音主页链接');
+    assert(!html.includes('douyin-qr.jpg'), 'QR Douyin encore présent');
+    assert(html.includes('https://github.com/yallahapps-pc/yallahapps'), 'lien GitHub YallahApps manquant');
   });
 
   console.log(results.join('\n'));
