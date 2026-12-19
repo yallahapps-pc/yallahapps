@@ -1,0 +1,61 @@
+name: Release YallahApps
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Compiler l'installeur Windows
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Installer les dependances
+        run: npm ci
+
+      - name: Restaurer les icônes (base64)
+        run: node build/restore-assets.js
+
+      - name: Tests
+        run: npm test
+
+      - name: Compiler l'installeur (leger, sans moteur Android embarque)
+        run: npx electron-builder --win nsis --x64 --config build/electron-builder-lean.cjs --publish never
+
+      - name: Empreinte SHA-256 de l'installeur
+        shell: pwsh
+        run: |
+          Get-ChildItem dist/release/*.exe | ForEach-Object {
+            $h = (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower()
+            "$h  $($_.Name)" | Out-File -Encoding ascii "$($_.FullName).sha256"
+            Write-Host "$h  $($_.Name)"
+          }
+
+      - name: Publier la Release GitHub
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/release/*.exe
+            dist/release/*.sha256
+          generate_release_notes: true
+
+      - name: Garder l'installeur en artefact (build manuel)
+        if: ${{ !startsWith(github.ref, 'refs/tags/') }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: YallahApps-installeur-windows
+          path: |
+            dist/release/*.exe
+            dist/release/*.sha256
