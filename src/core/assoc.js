@@ -5,11 +5,11 @@
  */
 const { execFileSync } = require('child_process');
 
-const PROGID = 'ApkStart.apk';
+const PROGID = 'YallahApps.apk';
 const EXT = '.apk';
 const CLASSES = 'HKCU\\Software\\Classes';
 // 关联前的「原默认程序」记在这里，卸载时原样还回去，别把用户的关联弄丢
-const STORE_KEY = 'HKCU\\Software\\ApkStart';
+const STORE_KEY = 'HKCU\\Software\\YallahApps';
 const PREV_VALUE = 'assocPrev';
 
 function reg(args) {
@@ -83,7 +83,7 @@ function registerAssociation(exePath, iconPath, extraArgs) {
   reg(['add', `${CLASSES}\\${PROGID}`, '/ve', '/d', 'Android 应用包', '/f']);
   reg(['add', `${CLASSES}\\${PROGID}`, '/v', 'FriendlyTypeName', '/d', 'Android 应用包', '/f']);
   reg(['add', `${CLASSES}\\${PROGID}\\DefaultIcon`, '/ve', '/d', `"${icon}",0`, '/f']);
-  reg(['add', `${CLASSES}\\${PROGID}\\shell\\open`, '/ve', '/d', '安装到 ApkStart', '/f']);
+  reg(['add', `${CLASSES}\\${PROGID}\\shell\\open`, '/ve', '/d', 'Installer avec YallahApps', '/f']);
   reg(['add', `${CLASSES}\\${PROGID}\\shell\\open\\command`, '/ve', '/d', command, '/f']);
 
   notifyShell();

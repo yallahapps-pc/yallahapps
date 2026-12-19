@@ -497,7 +497,7 @@ class EmulatorEngine {
 
     const cfg = [
       `AvdId=${AVD_NAME}`,
-      'avd.ini.displayname=ApkStart',
+      'avd.ini.displayname=YallahApps',
       'avd.ini.encoding=UTF-8',
       `abi.type=${choice.abi}`,
       `hw.cpu.arch=${cpuArch}`,

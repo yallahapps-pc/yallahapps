@@ -365,7 +365,7 @@ function displaySettings() { return store.getSettings().display || {}; }
  * 一个进程跑多个应用的壳层就是这么做的）。这里只在开窗口之前切，且全程 try/catch ——
  * 万一某个 Windows 版本忽略它，也只是退化成按 exe 图标显示，不影响功能。
  */
-const APP_AUMID = 'RoutineMiku.ApkStart';
+const APP_AUMID = 'YallahApps.PC';
 function setAumid(id) {
   try { app.setAppUserModelId(String(id || APP_AUMID).slice(0, 128)); } catch (_) { /* 非 Windows 或旧版本忽略 */ }
 }
@@ -1286,7 +1286,7 @@ function buildTray() {
             });
             if (r.response === 0) runUpdate();
           } else if (info && !info.hasUpdate) {
-            notify(t('m0171'), `ApkStart v${app.getVersion()}`);
+            notify(t('m0171'), `YallahApps v${app.getVersion()}`);
           }
         },
       },

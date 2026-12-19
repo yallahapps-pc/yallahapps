@@ -17,7 +17,7 @@ const path = require('path');
 const os = require('os');
 const { execFileSync } = require('child_process');
 
-const EXE = 'ApkStart.exe';
+const EXE = 'YallahApps.exe';
 
 function dirSize(p) {
   let n = 0;
@@ -87,7 +87,7 @@ function rootsFromShortcuts() {
   for (const h of homes) {
     linkDirs.push(path.join(h, 'Desktop'));
     linkDirs.push(path.join(h, 'AppData', 'Roaming', 'Microsoft', 'Windows', 'Start Menu', 'Programs'));
-    linkDirs.push(path.join(h, 'AppData', 'Roaming', 'Microsoft', 'Windows', 'Start Menu', 'Programs', 'ApkStart'));
+    linkDirs.push(path.join(h, 'AppData', 'Roaming', 'Microsoft', 'Windows', 'Start Menu', 'Programs', 'YallahApps'));
   }
   for (const d of linkDirs) {
     let list = [];
@@ -101,13 +101,13 @@ function rootsFromShortcuts() {
           const m = /^Exec=(.+)$/m.exec(txt);
           if (m) {
             const exePath = m[1].trim().replace(/^"|"$/g, '').split(/\s+/)[0];
-            if (exePath && /[\\/]ApkStart(\.exe)?$/i.test(exePath)) dirs.add(path.dirname(exePath));
+            if (exePath && /[\\/](?:YallahApps|ApkStart)(\.exe)?$/i.test(exePath)) dirs.add(path.dirname(exePath));
           }
         } else {
           // .lnk 是二进制，但目标路径以可读形式内嵌，直接扫字节里的 ApkStart*.exe
           const buf = fs.readFileSync(full);
           const s = buf.toString('latin1');
-          const re = /[A-Za-z]:\\[^\x00\x01-\x1f]*?ApkStart(?:-[^\x00\x01-\x1f]*)?[\\/]?ApkStart\.exe|[A-Za-z]:\\[^\x00\x01-\x1f]*?ApkStart\.exe/gi;
+          const re = /[A-Za-z]:\\[^\x00\x01-\x1f]*?(?:YallahApps|ApkStart)(?:-[^\x00\x01-\x1f]*)?[\\/]?(?:YallahApps|ApkStart)\.exe|[A-Za-z]:\\[^\x00\x01-\x1f]*?(?:YallahApps|ApkStart)\.exe/gi;
           let mm;
           while ((mm = re.exec(s))) {
             dirs.add(path.dirname(mm[0].replace(/\x00.*$/, '')));
@@ -130,7 +130,7 @@ function scanDirs(installDir) {
     seen.add(key);
     if (key === cur) return;
     // 必须是「真的是 ApkStart」的目录，避免误删同名文件夹
-    if (!fs.existsSync(path.join(full, EXE))) return;
+    if (!fs.existsSync(path.join(full, EXE)) && !fs.existsSync(path.join(full, 'ApkStart.exe'))) return;
     out.push({
       kind: 'dir',
       path: full,
@@ -143,19 +143,19 @@ function scanDirs(installDir) {
     try { list = fs.readdirSync(root, { withFileTypes: true }); } catch (_) { continue; }
     for (const e of list) {
       if (!e.isDirectory()) continue;
-      if (!/^ApkStart/i.test(e.name)) continue;
+      if (!/^(?:YallahApps|ApkStart)/i.test(e.name)) continue;
       consider(path.join(root, e.name));
     }
   }
   // 快捷方式反查到的目录：本身可能就是旧版本目录，或其父/子目录是
   for (const d of rootsFromShortcuts()) {
-    if (/^ApkStart/i.test(path.basename(d))) consider(d);
+    if (/^(?:YallahApps|ApkStart)/i.test(path.basename(d))) consider(d);
     // 也看看它的同级（dist 下往往并排好几个版本目录）
     const parent = path.dirname(d);
     let sib = [];
     try { sib = fs.readdirSync(parent, { withFileTypes: true }); } catch (_) { continue; }
     for (const e of sib) {
-      if (e.isDirectory() && /^ApkStart/i.test(e.name)) consider(path.join(parent, e.name));
+      if (e.isDirectory() && /^(?:YallahApps|ApkStart)/i.test(e.name)) consider(path.join(parent, e.name));
     }
   }
   return out;

@@ -293,7 +293,7 @@ class Runtime {
     const accel = hv.whpx ? 'whpx' : 'tcg';
 
     const args = [
-      '-name', 'ApkStart Runtime',
+      '-name', 'YallahApps Runtime',
       '-machine', `q35,accel=${accel}`,
       '-cpu', hv.whpx ? 'host' : 'max',
       '-smp', String(Math.max(2, s.engine.cores || 4)),
