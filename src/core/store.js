@@ -475,7 +475,7 @@ const store = {
      * 打开时弹出语言选择卡。老用户/已选过的保持 true，不重复打扰。
      */
     if (existing.uiLanguageSelected === undefined) {
-      s.uiLanguageSelected = freshInstall ? false : true;
+      s.uiLanguageSelected = true; // YallahApps : français par défaut, pas de carte de choix
     }
     /**
      * 0.5.6 起没有第三方底座了：老配置里的 mode=mumu / fydeos / attach，

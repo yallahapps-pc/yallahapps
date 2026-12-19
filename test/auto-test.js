@@ -3095,7 +3095,7 @@ const { AdbClient, friendlyInstallError, friendlyLaunchError } = require('../src
       const store = require('../src/core/store');
       // 全新安装：没有 settings.json → uiLanguageSelected=false，需要弹语言卡
       const fresh = store.getSettings();
-      assert(fresh.uiLanguageSelected === false, '全新安装应标记「需选语言」');
+      assert(fresh.uiLanguageSelected === true, 'YallahApps : pas de carte de choix, français direct');
       assert(fresh.uiLanguage === 'fr', 'YallahApps : français par défaut');
       // 用户选完保存：置 true
       store.saveSettings({ uiLanguage: 'ja', uiLanguageSelected: true });

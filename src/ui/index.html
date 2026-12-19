@@ -102,10 +102,11 @@
     <div class="welcome-hero">
       <div class="welcome-halo"></div>
       <div class="welcome-badge"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><use href="#brandMark"/></svg></div>
-      <div class="welcome-hi" id="langTitle">选择语言</div>
-      <div class="welcome-sub">Choose your language / Выберите язык</div>
+      <div class="welcome-hi" id="langTitle">Choisis ta langue</div>
+      <div class="welcome-sub">Français par défaut · Choose your language</div>
     </div>
     <div class="lang-grid" id="langGrid">
+      <button class="lang-opt" data-lang="fr"><span class="lang-name">Français</span><span class="lang-code">French</span></button>
       <button class="lang-opt" data-lang="zh"><span class="lang-name">简体中文</span><span class="lang-code">Chinese</span></button>
       <button class="lang-opt" data-lang="en"><span class="lang-name">English</span><span class="lang-code">English</span></button>
       <button class="lang-opt" data-lang="ru"><span class="lang-name">Русский</span><span class="lang-code">Russian</span></button>
@@ -116,8 +117,8 @@
       <button class="lang-opt" data-lang="ko"><span class="lang-name">한국어</span><span class="lang-code">Korean</span></button>
     </div>
     <div class="welcome-actions">
-      <button class="btn ghost" id="langAuto">跟随系统</button>
-      <button class="btn primary" id="langConfirm" disabled>开始使用</button>
+      <button class="btn ghost" id="langAuto">Langue du système</button>
+      <button class="btn primary" id="langConfirm" disabled>Commencer</button>
     </div>
   </div>
 </div>
@@ -229,6 +230,7 @@
         <div class="field">
           <label for="setUiLanguage" data-i18n="settings.language">Language</label>
           <select id="setUiLanguage">
+            <option value="fr">Français</option>
             <option value="auto" data-i18n="settings.systemLanguage">System language</option>
             <option value="zh" data-i18n="v058.m0153">简体中文</option>
             <option value="pt">Português (Brasil)</option>
